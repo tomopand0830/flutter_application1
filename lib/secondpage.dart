@@ -1,0 +1,19 @@
+import 'package:flutter/material.dart';
+class SecondPage extends StatelessWidget{
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title : Text("ページ(2)")
+      ),
+       body: Center(
+        child: TextButton(
+          child: Text("ホームページに遷移する"),
+          onPressed: (){
+         Navigator.popUntil(context, (route) => route.isFirst);
+         },
+        ),
+      ),
+    );
+  }
+}
