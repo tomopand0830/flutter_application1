@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'list/CouponListItem.dart';
+import 'detail/EditPage.dart';
 void main() {
   runApp(const MyApp());
 }
@@ -113,7 +114,15 @@ child: Center(
             const Text('PassShotへようこそ！'),
             ..._items.map((item) {
               return CouponListItem(() {
-              print('$item の編集ボタンが押されました');
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder:(
+                      context
+                    ) => const EditPage(id: 'sample@gmail.com',
+                    password: '12345678',),
+                   ),
+                );
             });
            }),
             ElevatedButton(
