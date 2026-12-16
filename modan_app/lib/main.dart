@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'list/CouponListItem.dart';
 import 'detail/EditPage.dart';
+import 'add/AddPage.dart';
 void main() {
   runApp(const MyApp());
 }
@@ -55,7 +56,7 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  List<String> _items = [];
+  List<Map<String, String>> _items = [];
 
   /*void _incrementCounter() {
     setState(() {
@@ -67,10 +68,19 @@ class _MyHomePageState extends State<MyHomePage> {
       _counter++;
     });
   }*/
-  void _addItem() {
-  setState(() {
-    _items.add('サンプルサイト');
-  });
+  void _addItem() async {
+  final result = await Navigator.push<Map<String, String>>(
+    context,
+    MaterialPageRoute(
+      builder: (context) => const AddPage(),
+    ),
+  );
+
+  if (result != null && mounted) {
+    setState(() {
+      _items.add(result);
+    });
+  }
 }
 
   @override
@@ -113,17 +123,22 @@ child: Center(
           children: [
             const Text('PassShotへようこそ！'),
             ..._items.map((item) {
-              return CouponListItem(() {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder:(
-                      context
-                    ) => const EditPage(id: 'sample@gmail.com',
-                    password: '12345678',),
-                   ),
-                );
-            });
+return CouponListItem(() 
+    {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => EditPage(
+          id: item['id']!,
+          password: item['password']!,
+        ),
+       ),
+      );
+     },
+              item['title']!,
+              item['id']!,
+              item['password']!,
+             );
            }),
             ElevatedButton(
               onPressed: _addItem,

@@ -3,7 +3,15 @@ import 'MainContent.dart';
 class CouponListItem extends StatelessWidget {
 
   Function onPressed;
-  CouponListItem(this.onPressed);
+  final String title;
+  final String id;
+  final String password;
+  CouponListItem(
+    this.onPressed,
+    this.title,
+    this.id,
+    this.password,
+    );
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +39,7 @@ class CouponListItem extends StatelessWidget {
           Expanded(
               child: Container(
                   height: 100,
-                  child: MainContent(onPressed)
+                  child: MainContent(onPressed, title, id, password)
               )
           )
         ]));

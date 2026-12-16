@@ -4,7 +4,15 @@ import 'package:flutter/material.dart';
 class MainContent extends StatelessWidget{
 
   Function onPressed;
-  MainContent(this.onPressed);
+  final String title;
+  final String id;
+  final String password;
+  MainContent(
+  this.onPressed,
+  this.title,
+  this.id,
+  this.password,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +25,7 @@ class MainContent extends StatelessWidget{
             child: Padding(
                 child: FittedBox(
                   fit: BoxFit.contain,
-                  child: Text("タイトル",
+                  child: Text(title,
                     style: TextStyle(
                         color: Colors.black,
                         decoration: TextDecoration.none,
@@ -36,9 +44,9 @@ class MainContent extends StatelessWidget{
         child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-             const Text('ID：sample@gmail.com'),
+             Text('ID：$id'),
              const SizedBox(height: 8),
-             const Text('パスワード：＊＊＊＊＊＊'),
+             Text('パスワード：$password'),
            ],
           ),
          ),
